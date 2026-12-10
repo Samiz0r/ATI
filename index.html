@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATI[UCV]Log 2026-2</title>
+    <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
+    <style>
+        @import url('css/_theme.css');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--primary-font);
+            background-color: var(--grey-50);
+            color: var(--grey-950);
+        }
+
+        header {
+            background-color: var(--main-color);
+            border-bottom: 2px solid var(--grey-200);
+        }
+
+        nav {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 16px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .nav-logo {
+            color: var(--white);
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .nav-logo span {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            vertical-align: baseline;
+            margin: 0 1px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: stretch;
+            flex: 0 1 390px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            height: 38px;
+            padding: 0 14px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background-color: var(--white);
+            color: var(--grey-950);
+            font-family: var(--primary-font);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-form input::placeholder {
+            color: var(--grey-400);
+        }
+
+        .search-form button {
+            height: 38px;
+            padding: 0 28px;
+            border: none;
+            border-radius: 0 19px 19px 0;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-family: var(--primary-font);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-user {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-user img {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        #students-directory {
+            flex: 1;
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 28px 36px 48px;
+        }
+
+        #students-directory h1 {
+            margin: 0 0 26px 0;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--grey-800);
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px 48px;
+        }
+
+        .student-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: var(--grey-100);
+        }
+
+        .student-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .student-name {
+            margin: 0;
+            padding: 13px 14px 14px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--grey-950);
+            background-color: var(--white);
+        }
+
+        .student-bar {
+            height: 12px;
+            background-color: var(--main-color);
+        }
+
+        footer {
+            border-top: 1px solid var(--grey-200);
+            background-color: var(--grey-50);
+            padding: 26px 16px;
+            text-align: center;
+            color: var(--grey-400);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-logo">ATI<span>[UCV]</span>Log</div>
+
+            <form class="search-form" action="#" method="get">
+                <input type="text" name="q" placeholder="Nombre...">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <div class="nav-user">
+                <img src="icon/userIcon.svg" alt="Ícono de usuario">
+            </div>
+        </nav>
+    </header>
+
+    <section id="students-directory">
+        <h1>Semestre 2026-2</h1>
+
+        <div class="students-grid">
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="30180658/30180658.jpg" alt="Samuel Romero">
+                </div>
+                <p class="student-name">Samuel Romero</p>
+                <div class="student-bar"></div>
+            </article>
+
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="Dummies/Dummy1.png" alt="Valeria Mendoza">
+                </div>
+                <p class="student-name">Valeria Mendoza</p>
+                <div class="student-bar"></div>
+            </article>
+
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="Dummies/Dummy2.png" alt="Diego Castillo">
+                </div>
+                <p class="student-name">Diego Castillo</p>
+                <div class="student-bar"></div>
+            </article>
+
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="Dummies/Dummy3.png" alt="Andrés Herrera">
+                </div>
+                <p class="student-name">Andrés Herrera</p>
+                <div class="student-bar"></div>
+            </article>
+
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="Dummies/Dummy4.png" alt="Camila Navarro">
+                </div>
+                <p class="student-name">Camila Navarro</p>
+                <div class="student-bar"></div>
+            </article>
+
+            <article class="student-card">
+                <div class="student-photo">
+                    <img src="Dummies/Dummy5.png" alt="Mateo Silva">
+                </div>
+                <p class="student-name">Mateo Silva</p>
+                <div class="student-bar"></div>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
