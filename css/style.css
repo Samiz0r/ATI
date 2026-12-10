@@ -124,6 +124,7 @@ nav {
 }
 
 .student-card {
+    position: relative;
     background-color: var(--white);
     border-radius: 16px;
     overflow: hidden;
@@ -132,6 +133,14 @@ nav {
     flex-direction: column;
     text-decoration: none;
     color: inherit;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card:hover {
+    transform: scale(1.08) rotate(5deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    z-index: 2;
 }
 
 .student-photo {
@@ -161,6 +170,11 @@ nav {
 .student-bar {
     height: 12px;
     background-color: var(--main-color);
+    transition: background-color 0.3s ease;
+}
+
+.student-card:hover .student-bar {
+    background-color: var(--accent-color);
 }
 
 /* ===== Página de Perfil (profile.html) ===== */
