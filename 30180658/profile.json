@@ -1,0 +1,14 @@
+const profile = {
+	"name": "Samuel Romero",
+	"description": "Soy estudiante de Computación en la UCV y actualmente voy por el sexto semestre. Me apasionan los videojuegos desde pequeño y he competido profesionalmente en Valorant.",
+	"color": "Cyan",
+	"book": ["El principito"],
+	"music": ["R&B"],
+	"video_game": ["Clair Obscure Expedition 33"],
+	"language": ["Python", "C++", "C", "Java", "Prolog", "Haskell"],
+	"email": "samuelromero2502@gmail.com",
+	"ci": "30180658",
+	"gender": "masculino",
+	"birth_date": "25/02/2003",
+	"image_ext": ".jpg"
+}
