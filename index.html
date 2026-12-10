@@ -3,90 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATI[UCV]Log 2026-2</title>
+    <title></title>
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="conf/configES.json"></script>
+    <script src="js/index.js" defer></script>
 </head>
 <body>
     <header>
         <nav>
-            <a class="nav-logo" href="index.html">ATI<span>[UCV]</span>Log</a>
+            <a id="nav-logo" class="nav-logo" href="index.html"></a>
 
-            <form class="search-form" action="#" method="get">
-                <input type="text" name="q" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+            <form id="search-form" class="search-form" action="#" method="get">
+                <input id="search-input" type="text" name="q" placeholder="">
+                <button id="search-btn" type="submit"></button>
             </form>
 
             <div class="nav-user">
-                <img src="icon/userIcon.svg" alt="Ícono de usuario">
+                <img src="icon/userIcon.svg" alt="">
             </div>
 
-            <button class="nav-menu" type="button" aria-label="Menú">
-                <img src="icon/menuIcon.svg" alt="Menú">
+            <button id="nav-menu" class="nav-menu" type="button" aria-label="Menú">
+                <img src="icon/menuIcon.svg" alt="">
             </button>
         </nav>
     </header>
 
     <section id="students-directory">
-        <h1>Semestre 2026-2</h1>
-
-        <div class="students-grid">
-            <a class="student-card" href="30180658/profile.html">
-                <div class="student-photo">
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="30180658/30180658Small.jpg">
-                        <img src="30180658/30180658Big.jpg" alt="Samuel Romero">
-                    </picture>
-                </div>
-                <p class="student-name">Samuel Romero</p>
-                <div class="student-bar"></div>
-            </a>
-
-            <article class="student-card">
-                <div class="student-photo">
-                    <img src="Dummies/Dummy1.png" alt="Valeria Mendoza">
-                </div>
-                <p class="student-name">Valeria Mendoza</p>
-                <div class="student-bar"></div>
-            </article>
-
-            <article class="student-card">
-                <div class="student-photo">
-                    <img src="Dummies/Dummy2.png" alt="Diego Castillo">
-                </div>
-                <p class="student-name">Diego Castillo</p>
-                <div class="student-bar"></div>
-            </article>
-
-            <article class="student-card">
-                <div class="student-photo">
-                    <img src="Dummies/Dummy3.png" alt="Andrés Herrera">
-                </div>
-                <p class="student-name">Andrés Herrera</p>
-                <div class="student-bar"></div>
-            </article>
-
-            <article class="student-card">
-                <div class="student-photo">
-                    <img src="Dummies/Dummy4.png" alt="Camila Navarro">
-                </div>
-                <p class="student-name">Camila Navarro</p>
-                <div class="student-bar"></div>
-            </article>
-
-            <article class="student-card">
-                <div class="student-photo">
-                    <img src="Dummies/Dummy5.png" alt="Mateo Silva">
-                </div>
-                <p class="student-name">Mateo Silva</p>
-                <div class="student-bar"></div>
-            </article>
-        </div>
+        <h1 id="semester-title"></h1>
+        <div id="students-grid" class="students-grid"></div>
     </section>
 
     <footer>
-        <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+        <p id="footer-copyright"></p>
     </footer>
 </body>
 </html>

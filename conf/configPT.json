@@ -1,6 +1,6 @@
 const config = {
 	"site": ["ATI","[UCV]","Log"],
-	"semester": "Semestre 2026-1",
+	"semester": "Semestre 2026-2",
 	"home": "Início",
 	"login": "Entrar",
 	"copyRight":"Copyright © 2026 Escola de Computação - ATI. Todos os direitos reservados",
