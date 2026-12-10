@@ -21,12 +21,19 @@
             <div class="nav-user">
                 <img src="../icon/userIcon.svg" alt="Ícono de usuario">
             </div>
+
+            <button class="nav-menu" type="button" aria-label="Menú">
+                <img src="../icon/menuIcon.svg" alt="Menú">
+            </button>
         </nav>
     </header>
 
     <section id="profile-card">
         <div class="profile-photo">
-            <img src="30180658.jpg" alt="Foto de Samuel Romero">
+            <picture>
+                <source media="(max-width: 768px)" srcset="30180658Small.jpg">
+                <img src="30180658Big.jpg" alt="Foto de Samuel Romero">
+            </picture>
         </div>
 
         <div class="profile-info">
@@ -54,7 +61,7 @@
             </dl>
 
             <p class="profile-contact">
-                Si necesitan comunicarse conmigo me pueden escribir a:<br>
+                Si necesitan comunicarse conmigo me pueden escribir a:
                 <a id="profile-email" href="mailto:samuelromero2502@gmail.com">samuelromero2502@gmail.com</a>
             </p>
         </div>
