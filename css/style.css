@@ -1,0 +1,260 @@
+@import url('_theme.css');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--primary-font);
+    background-color: var(--grey-50);
+    color: var(--grey-950);
+}
+
+/* ===== Header & Navegación ===== */
+header {
+    background-color: var(--main-color);
+    border-bottom: 2px solid var(--grey-200);
+}
+
+nav {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 16px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.nav-logo {
+    color: var(--white);
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    user-select: none;
+}
+
+.nav-logo span {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: baseline;
+    margin: 0 1px;
+}
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    flex: 0 1 390px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    background-color: var(--white);
+    color: var(--grey-950);
+    font-family: var(--primary-font);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-form input::placeholder {
+    color: var(--grey-400);
+}
+
+.search-form button {
+    height: 38px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 0 19px 19px 0;
+    background-color: var(--accent-color);
+    color: var(--white);
+    font-family: var(--primary-font);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.nav-user {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-user img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* ===== Listado de Estudiantes (index.html) ===== */
+#students-directory {
+    width: 100%;
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 28px 36px 48px;
+}
+
+#students-directory h1 {
+    margin: 0 0 26px 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--grey-800);
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 48px;
+}
+
+.student-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.student-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--grey-100);
+}
+
+.student-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.student-name {
+    margin: 0;
+    padding: 13px 14px 14px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--grey-950);
+    background-color: var(--white);
+}
+
+.student-bar {
+    height: 12px;
+    background-color: var(--main-color);
+}
+
+/* ===== Página de Perfil (profile.html) ===== */
+#profile-card {
+    display: flex;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 28px auto;
+    background-color: var(--white);
+    box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.profile-photo {
+    flex: 0 0 315px;
+    background-color: var(--main-color);
+    padding-right: 5px;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-bottom-right-radius: 36px;
+}
+
+.profile-info {
+    flex: 1;
+    padding: 20px 28px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-info h1 {
+    margin: 0 0 18px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--main-color);
+}
+
+.profile-description {
+    margin: 0 0 22px 0;
+    font-family: var(--condensed-font);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--grey-800);
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    row-gap: 6px;
+    column-gap: 12px;
+    margin: 0 0 22px 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+.profile-details dt,
+.profile-details dd {
+    margin: 0;
+}
+
+.profile-details .highlight {
+    font-weight: 700;
+}
+
+.profile-contact {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+#profile-email {
+    color: var(--main-color);
+    text-decoration: underline;
+}
+
+#profile-email:active {
+    color: var(--accent-color);
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: auto;
+    border-top: 1px solid var(--grey-200);
+    background-color: var(--grey-50);
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--grey-400);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
