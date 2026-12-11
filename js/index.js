@@ -20,6 +20,14 @@ function getLangParam() {
     };
 }
 
+function normalizeText(value) {
+    return (value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
 function renderLogo(logoEl, siteParts) {
     if (!logoEl || !Array.isArray(siteParts)) return;
     logoEl.textContent = "";
@@ -110,31 +118,100 @@ function createProfileCard(item, langInfo) {
     return card;
 }
 
-function renderProfiles(list, langInfo) {
+function renderNoResults(noResultsEl, template, query) {
+    if (!noResultsEl) return;
+    noResultsEl.textContent = "";
+    const text = template || "No hay perfiles que tengan en su nombre: [query]";
+    const parts = text.split("[query]");
+
+    if (parts[0]) {
+        noResultsEl.appendChild(document.createTextNode(parts[0]));
+    }
+
+    const strong = document.createElement("strong");
+    strong.textContent = query;
+    noResultsEl.appendChild(strong);
+
+    if (parts[1]) {
+        noResultsEl.appendChild(document.createTextNode(parts[1]));
+    }
+
+    noResultsEl.hidden = false;
+}
+
+function renderProfiles(list, langInfo, cfg, rawQuery = "") {
     const grid = document.getElementById("students-grid");
+    const noResultsEl = document.getElementById("no-results");
     if (!grid || !Array.isArray(list)) return;
 
     grid.textContent = "";
+
+    if (list.length === 0) {
+        renderNoResults(noResultsEl, cfg ? cfg.noResults : "", rawQuery.trim());
+        return;
+    }
+
+    if (noResultsEl) {
+        noResultsEl.hidden = true;
+    }
+
     list.forEach((item) => {
         grid.appendChild(createProfileCard(item, langInfo));
     });
+}
+
+function filterAndRender(allProfiles, query, langInfo, cfg) {
+    const normalizedQuery = normalizeText(query);
+    if (!normalizedQuery) {
+        renderProfiles(allProfiles, langInfo, cfg, "");
+        return;
+    }
+
+    const filtered = allProfiles.filter((item) =>
+        normalizeText(item.name).includes(normalizedQuery)
+    );
+    renderProfiles(filtered, langInfo, cfg, query);
 }
 
 async function init() {
     const langInfo = getLangParam();
     document.documentElement.lang = langInfo.lang.toLowerCase();
 
+    let cfg = null;
     try {
         await loadScript(`conf/config${langInfo.lang}.json`);
         if (typeof config !== "undefined") {
-            applyConfig(config, langInfo);
+            cfg = config;
+            applyConfig(cfg, langInfo);
         }
     } catch (err) {
         console.error(err);
     }
 
-    if (typeof profiles !== "undefined") {
-        renderProfiles(profiles, langInfo);
+    const allProfiles = typeof profiles !== "undefined" && Array.isArray(profiles) ? profiles : [];
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q") || "";
+
+    if (searchInput && initialQuery) {
+        searchInput.value = initialQuery;
+    }
+
+    filterAndRender(allProfiles, initialQuery, langInfo, cfg);
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            filterAndRender(allProfiles, searchInput.value, langInfo, cfg);
+        });
+    }
+
+    if (searchForm) {
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            filterAndRender(allProfiles, searchInput ? searchInput.value : "", langInfo, cfg);
+        });
     }
 }
 

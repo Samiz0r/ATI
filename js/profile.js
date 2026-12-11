@@ -155,9 +155,31 @@ function renderProfile(prof, cfg) {
     }
 }
 
+function setupSearchRedirect(langInfo) {
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+    if (!searchForm) return;
+
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = searchInput ? searchInput.value.trim() : "";
+        const nextParams = new URLSearchParams();
+        if (query) {
+            nextParams.set("q", query);
+        }
+        if (langInfo.explicit) {
+            nextParams.set("lang", langInfo.lang);
+        }
+        const qs = nextParams.toString();
+        window.location.href = qs ? `index.html?${qs}` : "index.html";
+    });
+}
+
 async function init() {
     const langInfo = getLangParam();
     document.documentElement.lang = langInfo.lang.toLowerCase();
+
+    setupSearchRedirect(langInfo);
 
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "30180658";

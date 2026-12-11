@@ -171,6 +171,17 @@ nav {
     gap: 2.1rem 2rem;
 }
 
+.no-results {
+    margin: 2.5rem 0;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--accent-color);
+}
+
+.no-results strong {
+    font-weight: 700;
+}
+
 .student-card {
     position: relative;
     background-color: var(--white);
