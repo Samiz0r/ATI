@@ -1,3 +1,25 @@
+const SUPPORTED_LANGS = ["ES", "EN", "PT"];
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+        document.head.appendChild(script);
+    });
+}
+
+function getLangParam() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("lang") || params.get("language") || params.get("lenguaje") || "").trim().toUpperCase();
+    const isValid = SUPPORTED_LANGS.includes(raw);
+    return {
+        lang: isValid ? raw : "ES",
+        explicit: isValid
+    };
+}
+
 function renderLogo(logoEl, siteParts) {
     if (!logoEl || !Array.isArray(siteParts)) return;
     logoEl.textContent = "";
@@ -12,13 +34,17 @@ function renderLogo(logoEl, siteParts) {
     }
 }
 
-function applyConfig(cfg) {
+function applyConfig(cfg, langInfo) {
     if (!cfg) return;
 
     const siteTitle = Array.isArray(cfg.site) ? cfg.site.join("") : "";
     document.title = cfg.semester ? `${siteTitle} - ${cfg.semester}` : siteTitle;
 
-    renderLogo(document.getElementById("nav-logo"), cfg.site);
+    const logoEl = document.getElementById("nav-logo");
+    renderLogo(logoEl, cfg.site);
+    if (logoEl) {
+        logoEl.href = langInfo.explicit ? `index.html?lang=${encodeURIComponent(langInfo.lang)}` : "index.html";
+    }
 
     const searchInput = document.getElementById("search-input");
     if (searchInput && cfg.name) {
@@ -41,7 +67,7 @@ function applyConfig(cfg) {
     }
 }
 
-function createProfileCard(item) {
+function createProfileCard(item, langInfo) {
     const card = document.createElement("article");
     card.className = "student-card";
 
@@ -73,28 +99,42 @@ function createProfileCard(item) {
     card.appendChild(barEl);
 
     card.addEventListener("click", () => {
-        window.location.href = `profile.html?ci=${encodeURIComponent(item.ci)}`;
+        const nextParams = new URLSearchParams();
+        nextParams.set("ci", item.ci);
+        if (langInfo.explicit) {
+            nextParams.set("lang", langInfo.lang);
+        }
+        window.location.href = `profile.html?${nextParams.toString()}`;
     });
 
     return card;
 }
 
-function renderProfiles(list) {
+function renderProfiles(list, langInfo) {
     const grid = document.getElementById("students-grid");
     if (!grid || !Array.isArray(list)) return;
 
     grid.textContent = "";
     list.forEach((item) => {
-        grid.appendChild(createProfileCard(item));
+        grid.appendChild(createProfileCard(item, langInfo));
     });
 }
 
-function init() {
-    if (typeof config !== "undefined") {
-        applyConfig(config);
+async function init() {
+    const langInfo = getLangParam();
+    document.documentElement.lang = langInfo.lang.toLowerCase();
+
+    try {
+        await loadScript(`conf/config${langInfo.lang}.json`);
+        if (typeof config !== "undefined") {
+            applyConfig(config, langInfo);
+        }
+    } catch (err) {
+        console.error(err);
     }
+
     if (typeof profiles !== "undefined") {
-        renderProfiles(profiles);
+        renderProfiles(profiles, langInfo);
     }
 }
 

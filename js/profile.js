@@ -1,3 +1,5 @@
+const SUPPORTED_LANGS = ["ES", "EN", "PT"];
+
 function loadScript(src) {
     return new Promise((resolve, reject) => {
         const script = document.createElement("script");
@@ -6,6 +8,16 @@ function loadScript(src) {
         script.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
         document.head.appendChild(script);
     });
+}
+
+function getLangParam() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("lang") || params.get("language") || params.get("lenguaje") || "").trim().toUpperCase();
+    const isValid = SUPPORTED_LANGS.includes(raw);
+    return {
+        lang: isValid ? raw : "ES",
+        explicit: isValid
+    };
 }
 
 function renderLogo(logoEl, siteParts) {
@@ -22,10 +34,14 @@ function renderLogo(logoEl, siteParts) {
     }
 }
 
-function applyConfig(cfg) {
+function applyConfig(cfg, langInfo) {
     if (!cfg) return;
 
-    renderLogo(document.getElementById("nav-logo"), cfg.site);
+    const logoEl = document.getElementById("nav-logo");
+    renderLogo(logoEl, cfg.site);
+    if (logoEl) {
+        logoEl.href = langInfo.explicit ? `index.html?lang=${encodeURIComponent(langInfo.lang)}` : "index.html";
+    }
 
     const searchInput = document.getElementById("search-input");
     if (searchInput && cfg.name) {
@@ -140,16 +156,22 @@ function renderProfile(prof, cfg) {
 }
 
 async function init() {
-    const cfg = typeof config !== "undefined" ? config : null;
-    if (cfg) {
-        applyConfig(cfg);
-    }
+    const langInfo = getLangParam();
+    document.documentElement.lang = langInfo.lang.toLowerCase();
 
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "30180658";
 
     try {
-        await loadScript(`${ci}/profile.json`);
+        await Promise.all([
+            loadScript(`conf/config${langInfo.lang}.json`),
+            loadScript(`${ci}/profile.json`)
+        ]);
+
+        const cfg = typeof config !== "undefined" ? config : null;
+        if (cfg) {
+            applyConfig(cfg, langInfo);
+        }
         if (typeof profile !== "undefined" && cfg) {
             renderProfile(profile, cfg);
         }
