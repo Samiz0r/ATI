@@ -12,7 +12,7 @@
 </head>
 <body>
     <header>
-        <nav>
+        <nav id="main-nav">
             <a id="nav-logo" class="nav-logo" href="index.html"></a>
 
             <form id="search-form" class="search-form" action="#" method="get">
@@ -20,11 +20,14 @@
                 <button id="search-btn" type="submit"></button>
             </form>
 
-            <div class="nav-user">
-                <img src="icon/userIcon.svg" alt="">
-            </div>
+            <a id="nav-user" class="nav-user" href="profile.html?ci=30180658">
+                <span id="nav-profile-label" class="nav-profile-label"></span>
+                <span class="nav-user-avatar">
+                    <img src="icon/userIcon.svg" alt="">
+                </span>
+            </a>
 
-            <button id="nav-menu" class="nav-menu" type="button" aria-label="Menú">
+            <button id="nav-menu" class="nav-menu" type="button" aria-label="Menú" aria-expanded="false">
                 <img src="icon/menuIcon.svg" alt="">
             </button>
         </nav>

@@ -64,6 +64,21 @@ function applyConfig(cfg, langInfo) {
         searchBtn.textContent = cfg.search;
     }
 
+    const profileLabel = document.getElementById("nav-profile-label");
+    if (profileLabel && cfg.profile) {
+        profileLabel.textContent = cfg.profile;
+    }
+
+    const navUser = document.getElementById("nav-user");
+    if (navUser) {
+        const userParams = new URLSearchParams();
+        userParams.set("ci", "30180658");
+        if (langInfo.explicit) {
+            userParams.set("lang", langInfo.lang);
+        }
+        navUser.href = `profile.html?${userParams.toString()}`;
+    }
+
     const semesterTitle = document.getElementById("semester-title");
     if (semesterTitle && cfg.semester) {
         semesterTitle.textContent = cfg.semester;
@@ -173,9 +188,21 @@ function filterAndRender(allProfiles, query, langInfo, cfg) {
     renderProfiles(filtered, langInfo, cfg, query);
 }
 
+function setupMobileMenu() {
+    const nav = document.getElementById("main-nav");
+    const menuBtn = document.getElementById("nav-menu");
+    if (!nav || !menuBtn) return;
+
+    menuBtn.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("menu-open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+}
+
 async function init() {
     const langInfo = getLangParam();
     document.documentElement.lang = langInfo.lang.toLowerCase();
+    setupMobileMenu();
 
     let cfg = null;
     try {
